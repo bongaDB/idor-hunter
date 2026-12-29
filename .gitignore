@@ -1,0 +1,12 @@
+# Local config (may contain real target hostnames)
+config.yaml
+
+# Findings / logs
+idor_findings.json
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

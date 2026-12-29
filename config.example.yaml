@@ -1,0 +1,41 @@
+# IDOR Hunter configuration.
+# Copy to config.yaml and edit before running.
+
+# MANDATORY. The addon only touches hosts listed here (exact host or any
+# subdomain of a listed domain). Leave empty and the addon stays idle.
+# Only put targets you are AUTHORIZED to test.
+domain_whitelist:
+  - target.local
+  - api.target.local
+
+# Query / body parameter names that should be treated as object ids.
+id_params:
+  - id
+  - user_id
+  - account
+  - order_id
+
+# Also scan bare numbers in the URL path, e.g. /api/users/123
+scan_url_path: true
+
+# HTTP methods worth testing.
+methods:
+  - GET
+  - POST
+  - PUT
+  - DELETE
+
+# How much the shadow response body length may differ from the original
+# (in percent) and still count as "looks like the same kind of object".
+length_tolerance_pct: 10
+
+# Pause between shadow requests, milliseconds. Raise this if the target
+# rate-limits you. 0 = no delay.
+delay_ms: 0
+
+# Only flag when the shadow request itself returned a 2xx status.
+# Set false to also surface interesting non-2xx length matches for review.
+only_flag_success: true
+
+# Where to append JSON findings (one JSON object per line).
+json_log: idor_findings.json
